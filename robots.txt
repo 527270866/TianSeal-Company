@@ -1,4 +1,4 @@
-# Project-path copy; robots rules apply only at the host root.
+# Tianseal public website crawl rules.
 User-agent: *
 Allow: /
 
