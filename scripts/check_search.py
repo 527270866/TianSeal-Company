@@ -22,7 +22,7 @@ class Page(HTMLParser):
         if tag == 'meta' and a.get('name') == 'description': self.descriptions.append(a.get('content'))
 
 origin = SITE_URL
-assert not (ROOT / 'CNAME').exists(), 'Custom domain must be removed'
+assert (ROOT / 'CNAME').read_text().strip() == urlsplit(SITE_URL).hostname, 'Custom domain must match canonical host'
 outputs = generate()
 for path, expected in outputs.items():
     assert (ROOT / path).read_text() == expected, f'Stale: {path}'
