@@ -7,7 +7,7 @@ import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE_URL = 'https://www.securitysealstianseal.com'
+SITE_URL = 'https://' + (ROOT / 'CNAME').read_text(encoding='utf-8').strip()
 LANGS = {'en': '', 'zh-CN': 'zh/', 'es': 'es/'}
 DESCRIPTIONS = {
     'en': 'Explore Tianseal International Inc security seals: bolt seals, cable seals, plastic seals and meter seals. View product details and request a quote.',
@@ -19,7 +19,8 @@ LABELS = {'en': 'Browse all product models', 'zh-CN': '浏览全部产品型号'
 def generate():
     origin = SITE_URL
     pages = sorted([ROOT / (p + 'index.html') for p in LANGS.values()] +
-                   [f for p in LANGS.values() for f in (ROOT / p / 'products').glob('*.html')])
+                   [f for p in LANGS.values() for f in (ROOT / p / 'products').glob('*.html')] +
+                   list((ROOT / 'categories').glob('*.html')) + [ROOT / 'distributors.html'])
     paths = {p.relative_to(ROOT).as_posix() for p in pages}
     def url(path):
         return origin + '/' + (path[:-10] if path.endswith('index.html') else path)
