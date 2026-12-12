@@ -1,3 +1,17 @@
+# Current priorities — 2026-12-06
+
+1. Publish the tested canonical-domain and buyer-guide improvement; verify deployed URLs against the actual commit.
+2. In the correct Search Console domain property, inspect homepage, category guide and product URL; submit corrected sitemap and record actual results.
+3. Confirm FormSubmit activation and inquiry receipt with an explicitly authorized test. Do not send unsolicited test messages.
+4. Use Search Console queries to decide which category guides need richer verified product facts. No rankings promised.
+5. Translate the eight buyer pages only after editorial review; no fake language alternates are emitted now.
+6. Add verified model-specific documents and commercial details when supplied by the owner.
+
+Completed: canonical origin from CNAME; seven product-family pages, distributor page, 227-page validation, 72-model coverage, desktop/mobile browser checks. Free hosting retained; no paid APIs, ads or new subscriptions.
+
+---
+Historical backlog (superseded where conflicting):
+
 # Current decision: free GitHub Pages
 
 The owner clarified that tsseal.com may never have been registered, then authorized
