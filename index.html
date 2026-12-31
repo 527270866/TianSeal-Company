@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261229-chat" />
+  <link rel="stylesheet" href="styles.css?v=20261229-catalog2" />
   <link rel="stylesheet" href="buyer-guides.css">
   <!-- search metadata -->
   <link rel="canonical" href="https://securitysealstianseal.com/">
@@ -67,14 +67,14 @@
     ======================================================= -->
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
+        <div class="hero-copy">
           <div class="eyebrow">SECURITY SEAL SOLUTIONS</div>
-          <h1>Security seals for freight<br><span>and utilities.</span></h1>
+          <h1>Security seals for freight <span>and utilities.</span></h1>
           <p>Compare tamper-evident seals for shipping containers, truck trailers, courier bags and utility meters. Browse Tianseal models and request a quote.</p>
 
           <div class="hero-actions">
             <a class="button button-primary" href="#products">Explore Products</a>
-            <a class="button button-ghost" href="#contact">Talk to Sales</a>
+            <a class="button button-ghost" href="#contact">Request a Quote</a>
           </div>
 
           <div class="hero-points" aria-label="Product categories">
@@ -84,14 +84,14 @@
           </div>
         </div>
 
-        <div class="hero-visual reveal" aria-label="Factory product image showcase">
+        <div class="hero-visual" aria-label="Factory product image showcase">
           <div class="orb orb-one"></div>
           <div class="orb orb-two"></div>
 
           <div class="product-stage factory-stage">
-            <div class="factory-stage-label"><span>FACTORY CATALOG</span><strong>Real product images</strong></div>
+            <div class="factory-stage-label"><span>FACTORY CATALOG</span><strong>Featured models</strong></div>
             <div class="factory-main-photo">
-              <img src="images/products/H002-6%E5%90%88%E6%88%90.JPG" alt="H002-6 factory product image">
+              <img fetchpriority="high" src="images/products/H002-6%E5%90%88%E6%88%90.JPG" alt="H002-6 factory product image">
               <div class="factory-photo-caption"><span>H Series</span><strong>H002-6</strong></div>
             </div>
             <a class="factory-mini-photo mini-one" href="products/fp008.html" aria-label="View FP008">
@@ -122,7 +122,7 @@
         <div class="section-heading reveal">
           <div>
             <div class="eyebrow dark">PRODUCT RANGE</div>
-            <h2>Browse Tianseal factory and special-sourcing models.</h2>
+            <h2>Find a security seal.</h2>
           </div>
           <p>
             The catalog includes regular Tianseal factory models and selected special-sourcing items. Click any model to view its product page and request current specifications.
@@ -132,8 +132,8 @@
         <section class="category-entry" aria-label="Product category guides"><h3>Shop by seal type</h3><nav class="guide-links"><a href="categories/bolt-seals.html">Bolt seals</a><a href="categories/cable-seals.html">Cable seals</a><a href="categories/plastic-seals.html">Plastic seals</a><a href="categories/meter-seals.html">Meter seals</a><a href="categories/metal-seals.html">Metal seals</a><a href="categories/padlock-seals.html">Padlock seals</a><a href="categories/other-security-seals.html">Other seals</a><a href="categories/security-seals-by-application.html">Choose a seal by application</a><a href="distributors.html">For distributors &amp; importers</a></nav></section>
         <div class="catalog-toolbar reveal">
           <div class="catalog-search-wrap">
-            <label for="productSearch">Find a model</label>
-            <input id="productSearch" type="search" placeholder="Search H002, FP006, RF001..." autocomplete="off">
+            <label for="productSearch">Search by model or seal type</label>
+            <input id="productSearch" type="search" placeholder="Bolt seals, cable, H002…" autocomplete="off">
           </div>
           <div class="catalog-filters" id="catalogFilters" aria-label="Filter products by model series">
             <button class="catalog-filter active" type="button" data-series="all">All models</button>
@@ -142,11 +142,13 @@
             <button class="catalog-filter" type="button" data-series="P Series">P Series</button>
             <button class="catalog-filter" type="button" data-series="Other Models">Other</button>
           </div>
-          <div class="catalog-count"><strong id="visibleProductCount">0</strong><span>models shown</span></div>
+          <div class="catalog-count" role="status"><strong id="visibleProductCount">0</strong><span>models matched</span><button type="button" id="clearCatalog" hidden>Clear filters</button></div>
         </div>
 
         <p class="catalog-sourcing-note">Special-sourcing items are available by request. Manufacturing source, MOQ, lead time and final specifications are confirmed before quotation.</p>
-        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        <div class="product-grid" id="productGrid"></div>
+        <p class="catalog-empty" id="catalogEmpty" hidden>No matching model found. Try a different product code.</p>
+        <div class="catalog-more"><button type="button" class="button button-primary" id="showMoreModels" aria-controls="productGrid" hidden>Show more models</button></div>
         <!-- product directory -->
         <details class="product-directory">
           <summary>Browse all product models</summary>
@@ -226,7 +228,7 @@
           </ul>
         </details>
         <!-- /product directory -->
-        <p class="catalog-empty" id="catalogEmpty" hidden>No matching model found. Try a different product code.</p>
+        
       </div>
     </section>
 
@@ -250,11 +252,11 @@
             <span class="industry-number">01</span>
             <div class="industry-photos">
               <a class="industry-photo" href="products/h010.html" aria-label="View H010">
-                <img src="images/products/H010.jpg" alt="H010 security seal product photo">
+                <img loading="lazy" decoding="async" src="images/products/H010.jpg" alt="H010 security seal product photo">
                 <span>H010</span>
               </a>
               <a class="industry-photo" href="products/h002-6.html" aria-label="View H002-6">
-                <img src="images/products/H002-6%E5%90%88%E6%88%90.JPG" alt="H002-6 security seal product photo">
+                <img loading="lazy" decoding="async" src="images/products/H002-6%E5%90%88%E6%88%90.JPG" alt="H002-6 security seal product photo">
                 <span>H002-6</span>
               </a>
             </div>
@@ -265,11 +267,11 @@
             <span class="industry-number">02</span>
             <div class="industry-photos">
               <a class="industry-photo" href="products/h003.html" aria-label="View H003">
-                <img src="images/products/H003%20%E5%90%88%E6%88%90.jpg" alt="H003 security seal product photo">
+                <img loading="lazy" decoding="async" src="images/products/H003%20%E5%90%88%E6%88%90.jpg" alt="H003 security seal product photo">
                 <span>H003</span>
               </a>
               <a class="industry-photo" href="products/rf001.html" aria-label="View RF001">
-                <img src="images/products/SKL%20RF001.jpg" alt="RF001 security seal product photo">
+                <img loading="lazy" decoding="async" src="images/products/SKL%20RF001.jpg" alt="RF001 security seal product photo">
                 <span>RF001</span>
               </a>
             </div>
@@ -280,11 +282,11 @@
             <span class="industry-number">03</span>
             <div class="industry-photos">
               <a class="industry-photo" href="products/fp001.html" aria-label="View FP001">
-                <img src="images/products/SKL%20FP001.jpg" alt="FP001 security seal product photo">
+                <img loading="lazy" decoding="async" src="images/products/SKL%20FP001.jpg" alt="FP001 security seal product photo">
                 <span>FP001</span>
               </a>
               <a class="industry-photo" href="products/fp008.html" aria-label="View FP008">
-                <img src="images/products/SKL%20FP008.jpg" alt="FP008 security seal product photo">
+                <img loading="lazy" decoding="async" src="images/products/SKL%20FP008.jpg" alt="FP008 security seal product photo">
                 <span>FP008</span>
               </a>
             </div>
@@ -295,11 +297,11 @@
             <span class="industry-number">04</span>
             <div class="industry-photos">
               <a class="industry-photo" href="products/m001.html" aria-label="View M001">
-                <img src="images/products/M001.JPG" alt="M001 security seal product photo">
+                <img loading="lazy" decoding="async" src="images/products/M001.JPG" alt="M001 security seal product photo">
                 <span>M001</span>
               </a>
               <a class="industry-photo" href="products/cs005.html" aria-label="View CS005">
-                <img src="images/products/CS005.JPG" alt="CS005 security seal product photo">
+                <img loading="lazy" decoding="async" src="images/products/CS005.JPG" alt="CS005 security seal product photo">
                 <span>CS005</span>
               </a>
             </div>
@@ -310,11 +312,11 @@
             <span class="industry-number">05</span>
             <div class="industry-photos">
               <a class="industry-photo" href="products/p001.html" aria-label="View P001">
-                <img src="images/products/P001.JPG" alt="P001 security seal product photo">
+                <img loading="lazy" decoding="async" src="images/products/P001.JPG" alt="P001 security seal product photo">
                 <span>P001</span>
               </a>
               <a class="industry-photo" href="products/p014.html" aria-label="View P014">
-                <img src="images/products/SKL%20P014.JPG" alt="P014 security seal product photo">
+                <img loading="lazy" decoding="async" src="images/products/SKL%20P014.JPG" alt="P014 security seal product photo">
                 <span>P014</span>
               </a>
             </div>
@@ -503,7 +505,7 @@
     <div class="container footer-grid">
       <div>
         <a class="brand footer-brand" href="#top">
-          <img class="brand-logo footer-logo" src="images/tianseal-logo.png" alt="Tianseal International Inc logo">
+          <img loading="lazy" decoding="async" class="brand-logo footer-logo" src="images/tianseal-logo.png" alt="Tianseal International Inc logo">
         </a>
       </div>
       <div class="footer-links">
@@ -514,6 +516,6 @@
   </footer>
 
   <script src="products.js"></script>
-  <script src="script.js?v=20261124"></script>
+  <script src="script.js?v=20261229-catalog2"></script>
 </body>
 </html>

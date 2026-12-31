@@ -1937,3 +1937,36 @@ button {
 .quote-form a.whatsapp-chat { margin-top: 12px; width: 100%; }
 .contact-section a.whatsapp-chat:hover { background: #54e68a; }
 .contact-section a.whatsapp-chat:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+
+
+/* Catalog browsing and mobile reading */
+.catalog-toolbar { margin: 22px 0 18px; align-items: center; }
+.catalog-search-wrap, .catalog-search-wrap input, #productGrid > article { min-width: 0; }
+.catalog-search-wrap input { font-size: 16px; }
+.catalog-count span { color: #526171; font-size: .8rem; }
+#clearCatalog { border: 0; background: transparent; color: #134b78; padding: 8px 0; text-decoration: underline; cursor: pointer; }
+.catalog-more { text-align: center; }
+#showMoreModels { margin: 26px auto; cursor: pointer; }
+#showMoreModels[hidden], #clearCatalog[hidden], #catalogEmpty[hidden] { display: none; }
+#productGrid h3 { overflow-wrap: anywhere; line-height: 1.35; }
+#productGrid .product-card-actions { flex-wrap: wrap; gap: 6px; padding-top: 8px; }
+#productGrid .quote-mini-link { background: var(--navy); color: white; padding: 10px 16px; min-height: 42px; }
+#productGrid .quote-mini-link:hover { background: #215583; }
+#productGrid .product-detail-link { padding-block: 10px; }
+@media(max-width: 760px) {
+  .hero { padding-top: 106px; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1.1; text-wrap: balance; }
+  .hero-copy > p { font-size: 1rem; margin-top: 18px; line-height: 1.55; }
+  .hero-actions { margin-top: 22px; gap: 10px; }
+  .hero-points { display: none; }
+  .hero-grid { gap: 24px; padding-bottom: 26px; }
+  .catalog-count { display:flex; align-items:center; gap: 8px; flex-wrap:wrap; }
+  .catalog-count span { margin:0; }
+  .catalog-count strong { font-size:1.25rem; }
+  .catalog-filter { min-height: 42px; font-size: .8rem; }
+  .product-art.catalog-product { height: 205px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .product-card { transition: none; transform:none; opacity:1; }
+}

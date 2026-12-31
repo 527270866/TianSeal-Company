@@ -6,23 +6,17 @@ const imagePrefix = document.documentElement.dataset.imagePrefix || "";
 const UI = {
   en: {
     view: "View", factoryModel: "Factory model", specialSourcing: "Special sourcing", byRequest: "BY REQUEST", viewProduct: "View product →", quote: "Quote",
-    noMatch: "No matching model found. Try a different product code.",
-    desc: (m) => `Model ${m} from the Tianseal security-seal range. View product specifications and contact sales for availability, customization and pricing.`,
-    specialDesc: (m) => `Special-sourcing model ${m} available by request. Current source, specifications, MOQ, lead time and availability are confirmed for each order.`,
+    noMatch: "No matches. Clear the filters or try a seal type such as cable.",
     series: {"H Series":"H Series","FP Series":"FP Series","P Series":"P Series","Other Models":"Other Models"}
   },
   zh: {
     view: "查看", factoryModel: "工厂型号", specialSourcing: "特殊采购", byRequest: "按需供应", viewProduct: "查看产品 →", quote: "询价",
-    noMatch: "未找到匹配型号，请尝试其他产品编号。",
-    desc: (m) => `Tianseal 安全封条型号 ${m}。查看产品规格，并向销售团队咨询供应情况、定制选项及报价。`,
-    specialDesc: (m) => `型号 ${m} 为特殊采购产品，可按项目需求供应。当前供应来源、规格、MOQ、交期和可供情况将在每次询价时确认。`,
+    noMatch: "没有找到匹配的型号。请清除筛选，或试试“钢丝封”等封条类型。",
     series: {"H Series":"H 系列","FP Series":"FP 系列","P Series":"P 系列","Other Models":"其他型号"}
   },
   es: {
     view: "Ver", factoryModel: "Modelo de fábrica", specialSourcing: "Abastecimiento especial", byRequest: "BAJO SOLICITUD", viewProduct: "Ver producto →", quote: "Cotizar",
-    noMatch: "No se encontró un modelo coincidente. Pruebe con otro código de producto.",
-    desc: (m) => `Modelo ${m} de la gama de sellos Tianseal. Consulte las especificaciones y contacte a ventas para disponibilidad, personalización y precios.`,
-    specialDesc: (m) => `El modelo ${m} se ofrece mediante abastecimiento especial. La fuente actual, especificaciones, MOQ, plazo y disponibilidad se confirman para cada pedido.`,
+    noMatch: "Sin resultados. Borre los filtros o pruebe con otro tipo de sello.",
     series: {"H Series":"Serie H","FP Series":"Serie FP","P Series":"Serie P","Other Models":"Otros modelos"}
   }
 }[locale];
@@ -36,34 +30,56 @@ const filterButtons = [...document.querySelectorAll(".catalog-filter")];
 let activeSeries = "all";
 let searchTerm = "";
 
+const moreModels = document.getElementById("showMoreModels");
+const clearCatalog = document.getElementById("clearCatalog");
+const batchSize = 8;
+let limit = moreModels ? batchSize : products.length;
+const names = {
+  Bolt: ["Bolt seal", "高保封", "Sello de perno", "container shipping freight cargo 集装箱 铅封 集裝箱 螺栓封 貨櫃 contenedor botella"],
+  Cable: ["Cable seal", "钢丝封", "Sello de cable", "truck trailer container 钢丝封条 钢缆封 鋼絲封 camion remolque"],
+  Plastic: ["Plastic seal", "塑料封条", "Sello de plástico", "bag tote courier bolsa 塑料封 塑膠封 快递"],
+  Padlock: ["Padlock seal", "挂锁封", "Sello de candado", "挂锁 掛鎖"],
+  Metal: ["Metal seal", "金属封条", "Sello metálico", "金属封 鐵皮封"],
+  Meter: ["Meter seal", "仪表封", "Sello de medidor", "utility electricity water gas 电表封 水表封 電表封 contador"],
+  Security: ["Security seal", "安全封条", "Sello de seguridad", "其他"]
+};
+const languageIndex = { en: 0, zh: 1, es: 2 }[locale];
+const family = p => names[p.category.split(" ")[0]] || names.Security;
+const normalize = value => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u3400-\u9fff]/g, "");
+const searchIndex = new Map(products.map(p => [p, [p.model,p.id,p.title,p.series,p.category,...family(p),"security seals tamper evident seals sellos de seguridad precintos 安全封条 封條"].map(normalize).join(" ")]));
 function filteredProducts() {
+  const tokens = searchTerm.split(/\s+/).map(normalize).filter(Boolean);
   return products.filter((product) => {
     const seriesMatch = activeSeries === "all" || product.series === activeSeries;
-    const haystack = `${product.model} ${product.title} ${product.series} ${product.category}`.toLowerCase();
-    const searchMatch = !searchTerm || haystack.includes(searchTerm);
+    const haystack = searchIndex.get(product);
+    const searchMatch = tokens.every(t => haystack.includes(t) || (t.length > 3 && t.endsWith("s") && haystack.includes(t.slice(0,-1))));
     return seriesMatch && searchMatch;
   });
 }
-function renderProducts() {
+function renderProducts(append = false) {
   if (!productGrid) return;
   const list = filteredProducts();
-  productGrid.innerHTML = list.map((product) => `
+  const start = append ? productGrid.childElementCount : 0;
+  if (!append) productGrid.replaceChildren();
+  const markup = list.slice(start, limit).map((product) => `
     <article class="product-card reveal visible">
       <a class="product-card-image-link" href="${product.detailPage}" aria-label="${UI.view} ${product.model}">
         <div class="product-art catalog-product">
-          <img src="${imagePrefix}${product.image}" alt="${product.model} product image" loading="lazy">
+          <img src="${imagePrefix}${product.image}" alt="${product.model} ${family(product)[languageIndex]}" loading="lazy" decoding="async">
           <span class="product-series-chip">${UI.series[product.series] || product.series}</span>
           ${product.sourceType === "special" ? `<span class="product-source-chip">${UI.byRequest}</span>` : ""}
         </div>
       </a>
-      <div class="product-meta"><span class="tag">${product.sourceType === "special" ? UI.specialSourcing : UI.factoryModel}</span><span class="model">${product.model}</span></div>
-      <h3>${product.model}</h3>
-      <p>${product.sourceType === "special" ? UI.specialDesc(product.model) : UI.desc(product.model)}</p>
+      <div class="product-meta"><span class="tag">${product.sourceType === "special" ? UI.specialSourcing : UI.factoryModel}</span></div>
+      <h3>${product.model} · ${family(product)[languageIndex]}</h3>
       <div class="product-card-actions">
         <a class="text-link product-detail-link" href="${product.detailPage}">${UI.viewProduct}</a>
-        <a class="quote-mini-link" href="?product=${encodeURIComponent(product.id)}#contact">${UI.quote}</a>
+        <a class="quote-mini-link" data-model="${product.id}" href="?product=${encodeURIComponent(product.id)}#contact">${UI.quote}</a>
       </div>
     </article>`).join("");
+  productGrid.insertAdjacentHTML("beforeend", markup);
+  if (moreModels) moreModels.hidden = list.length <= limit;
+  if (clearCatalog) clearCatalog.hidden = !searchTerm && activeSeries === "all";
   if (visibleProductCount) visibleProductCount.textContent = list.length;
   if (catalogEmpty) { catalogEmpty.hidden = list.length !== 0; catalogEmpty.textContent = UI.noMatch; }
 }
@@ -79,12 +95,46 @@ function populateProductSelect() {
   const requestedProduct = new URLSearchParams(window.location.search).get("product");
   if (requestedProduct && products.some((p) => p.id === requestedProduct)) productSelect.value = requestedProduct;
 }
-productSearch?.addEventListener("input", (event) => { searchTerm = event.target.value.trim().toLowerCase(); renderProducts(); });
+productSearch?.addEventListener("input", (event) => { searchTerm = event.target.value.trim().toLowerCase(); limit = moreModels ? batchSize : products.length; renderProducts(); });
 filterButtons.forEach((button) => button.addEventListener("click", () => {
   activeSeries = button.dataset.series;
-  filterButtons.forEach((b) => b.classList.toggle("active", b === button));
+  limit = moreModels ? batchSize : products.length;
+  filterButtons.forEach(b => {
+    b.classList.toggle("active", b === button);
+    b.setAttribute("aria-pressed", String(b === button));
+  });
   renderProducts();
 }));
+filterButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.series === activeSeries)));
+moreModels?.addEventListener("click", () => {
+  const firstNew = productGrid.childElementCount;
+  limit += batchSize;
+  renderProducts(true);
+  productGrid.children[firstNew]?.querySelector("a")?.focus({preventScroll:true});
+});
+clearCatalog?.addEventListener("click", () => {
+  productSearch.value = searchTerm = "";
+  filterButtons.find(b => b.dataset.series === "all")?.click();
+  productSearch.focus();
+});
+productGrid?.addEventListener("click", event => {
+  const link = event.target.closest("a[data-model]");
+  if (!link || !productSelect || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  productSelect.value = link.dataset.model;
+  productSelect.dispatchEvent(new Event("change", {bubbles:true}));
+  const url = new URL(location.href);
+  url.searchParams.set("product", link.dataset.model);
+  url.hash = "contact";
+  if (url.protocol === "file:") location.hash = "contact";
+  else history.pushState(null, "", url);
+  document.getElementById("contact")?.scrollIntoView();
+  productSelect.focus({preventScroll:true});
+});
+window.addEventListener("popstate", () => {
+  const id = new URLSearchParams(location.search).get("product");
+  if (productSelect && products.some(p => p.id === id)) productSelect.value = id;
+});
 populateProductSelect(); renderProducts();
 
 const menuButton = document.querySelector(".menu-button");
