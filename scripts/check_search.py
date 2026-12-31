@@ -39,7 +39,8 @@ for url in urls:
     page = Page((ROOT / relative).read_text())
     assert page.canonical == [url], f'Canonical mismatch: {relative}'
     assert len(page.descriptions) == 1 and page.descriptions[0], relative
-    assert set(page.alternates) == {'en', 'es', 'zh-CN', 'x-default'}, relative
+    expected_languages = {'en', 'x-default'} if relative.startswith('categories/') or relative == 'distributors.html' else {'en', 'es', 'zh-CN', 'x-default'}
+    assert set(page.alternates) == expected_languages, relative
     pages[url] = page
 for url, page in pages.items():
     for lang, alternate in page.alternates.items():
@@ -59,7 +60,7 @@ while queue:
         if target in pages and target not in seen: queue.append(target)
 assert set(pages) == seen, f'Orphan pages: {set(pages) - seen}'
 # Critical identity files must match the recovered source byte for byte.
-for path in ['google8be39db8c6f5e728.html']:
-    original = subprocess.check_output(['git', 'show', '93b8b5c29c31b3c0784d9fa73b85a086016dc7c7:' + path], cwd=ROOT)
+for path in ['google8be39db8c6f5e728.html', 'google78ab19cea2f8c911.html']:
+    original = subprocess.check_output(['git', 'show', '257d48407b6b58a35beeb54b003c7dc21365839d:' + path], cwd=ROOT)
     assert (ROOT / path).read_bytes() == original, f'Identity file changed: {path}'
 print(f'PASS: {len(pages)} canonical pages, reciprocal languages, sitemap coverage, no orphan pages, preserved identity files')

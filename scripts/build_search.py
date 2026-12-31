@@ -3,11 +3,13 @@
 from pathlib import Path
 import argparse
 import html
+import json
+from urllib.parse import urljoin
 import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE_URL = 'https://www.securitysealstianseal.com'
+SITE_URL = 'https://' + (ROOT / 'CNAME').read_text(encoding='utf-8').strip()
 LANGS = {'en': '', 'zh-CN': 'zh/', 'es': 'es/'}
 DESCRIPTIONS = {
     'en': 'Explore Tianseal International Inc security seals: bolt seals, cable seals, plastic seals and meter seals. View product details and request a quote.',
@@ -19,7 +21,8 @@ LABELS = {'en': 'Browse all product models', 'zh-CN': '浏览全部产品型号'
 def generate():
     origin = SITE_URL
     pages = sorted([ROOT / (p + 'index.html') for p in LANGS.values()] +
-                   [f for p in LANGS.values() for f in (ROOT / p / 'products').glob('*.html')])
+                   [f for p in LANGS.values() for f in (ROOT / p / 'products').glob('*.html')] +
+                   list((ROOT / 'categories').glob('*.html')) + [ROOT / 'distributors.html'])
     paths = {p.relative_to(ROOT).as_posix() for p in pages}
     def url(path):
         return origin + '/' + (path[:-10] if path.endswith('index.html') else path)
@@ -38,6 +41,29 @@ def generate():
                 links.append(f'  <link rel="alternate" hreflang="{other}" href="{url(pre + equivalent)}">')
         if equivalent in paths:
             links.append(f'  <link rel="alternate" hreflang="x-default" href="{url(equivalent)}">')
+        if equivalent == 'index.html':
+            source = re.sub(r'<meta name="description" content="[^"]*"\s*/?>',
+                            '<meta name="description" content="' + html.escape(DESCRIPTIONS[lang], quote=True) + '" />', source)
+        title = html.unescape(re.search(r'<title>(.*?)</title>', source, re.S).group(1)).strip()
+        description = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', source).group(1))
+        image = origin + '/images/tianseal-logo.png'
+        if '/products/' in '/' + path:
+            match = re.search(r'<img[^>]+src="([^"]+)"', source)
+            # Prefer the catalog product image over header logos.
+            images = re.findall(r'<img[^>]+src="([^"]+)"', source)
+            product_image = next((value for value in images if 'images/products/' in value), None)
+            if product_image:
+                image = urljoin(url(path), product_image)
+        for prop, value in {'og:type':'website', 'og:site_name':'Tianseal International Inc',
+                            'og:title':title, 'og:description':description, 'og:url':url(path),
+                            'og:image':image, 'og:locale':{'en':'en_US','es':'es_ES','zh-CN':'zh_CN'}[lang]}.items():
+            links.append(f'  <meta property="{prop}" content="{html.escape(value, quote=True)}">')
+        links.append('  <meta name="twitter:card" content="summary">')
+        if equivalent == 'index.html':
+            organization = {'@context':'https://schema.org', '@type':'Organization',
+                            '@id':origin+'/#organization', 'name':'Tianseal International Inc',
+                            'url':origin+'/', 'logo':origin+'/images/tianseal-logo.png'}
+            links.append('  <script type="application/ld+json">' + json.dumps(organization, ensure_ascii=False).replace('<', '\\u003c') + '</script>')
         source = source.replace('</head>', '  <!-- search metadata -->\n' + '\n'.join(links) + '\n  <!-- /search metadata -->\n</head>')
         if equivalent == 'index.html':
             source = re.sub(r'<meta name="description" content="[^"]*"\s*/?>',

@@ -1,3 +1,27 @@
+# Current website state — 2026-12-06
+
+The current authorized domain is https://securitysealstianseal.com/, matching CNAME and the live GitHub Pages redirect destination. This supersedes the historical domain decisions below. DNS and HTTPS have been checked; do not remove CNAME or revert to tsseal.com/github.io.
+
+## Visibility improvement
+- Canonical origin is read from CNAME, eliminating the www/non-www mismatch across sitemap, robots and all language annotations.
+- Seven English category guides cover all 72 models using existing product-family fields; no model reclassification or catalog rebuild.
+- An English distributor/importer page explains quotation inputs without promising appointments, prices, discounts, free samples or certifications.
+- All three homepages link to these guides; Spanish/Chinese entry points explicitly label them as English.
+- Existing 216 product-page bodies, product data, images and both Google verification files are preserved.
+- 227 content pages now pass independent search coverage/language/link checks. The buyer-page checker verifies complete 72-model category coverage, real assets and product-body preservation.
+- Browser checks: desktop bolt guide; mobile distributor page at 390px; quote link reaches the existing form with 72 model options. Form was not submitted. No form delivery or indexing success claimed.
+
+## Build and validate
+Run python3 scripts/build_buyer_pages.py, then python3 scripts/build_search.py.
+Validate with both --check commands, python3 scripts/check_search.py and python3 scripts/check_buyer_pages.py.
+Do not run the legacy build_catalog.py for this change.
+
+## Remaining account work
+Verify the correct domain property in Search Console, submit https://securitysealstianseal.com/sitemap.xml after publication, and inspect representative URLs. Existing verification files do not prove this domain property is verified. A focused connected-Gmail search found no FormSubmit email since November 1; that does not establish the status of the separate receiving inbox. Actual form delivery needs a user-authorized test and receipt confirmation.
+
+---
+Historical notes (superseded by the current state above):
+
 # Current decision: free GitHub Pages
 
 The owner clarified that tsseal.com may never have been registered, then authorized
