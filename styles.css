@@ -242,7 +242,7 @@ button {
   margin: 0;
   font-size: clamp(3.1rem, 6vw, 6.1rem);
   line-height: .98;
-  letter-spacing: -.065em;
+  letter-spacing: -.02em;
 }
 
 .hero h1 span {
@@ -350,7 +350,7 @@ button {
   top: 20px;
   font-size: 7.8rem;
   line-height: 1;
-  letter-spacing: -.08em;
+  letter-spacing: -.02em;
   font-weight: 800;
   color: rgba(255,255,255,.025);
 }
@@ -402,7 +402,7 @@ button {
   font-size: 2.9rem;
   line-height: 1;
   font-weight: 800;
-  letter-spacing: -.08em;
+  letter-spacing: -.02em;
 }
 
 .seal-head small {
@@ -541,7 +541,7 @@ button {
   margin: 0;
   font-size: clamp(2.25rem, 4vw, 4.25rem);
   line-height: 1.03;
-  letter-spacing: -.055em;
+  letter-spacing: -.02em;
 }
 
 .section-heading > p,
@@ -924,7 +924,7 @@ button {
 .big-label {
   font-size: clamp(7rem, 16vw, 12rem);
   line-height: .75;
-  letter-spacing: -.09em;
+  letter-spacing: -.02em;
   font-weight: 800;
 }
 
@@ -1404,7 +1404,7 @@ button {
   font-size: 2rem;
   line-height: 1;
   font-weight: 800;
-  letter-spacing: -.08em;
+  letter-spacing: -.02em;
 }
 
 .catalog-product-mark strong {
@@ -1718,7 +1718,7 @@ button {
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-.detail-product-copy h1 { margin: 20px 0 9px; font-size: clamp(3.6rem, 7vw, 6.4rem); line-height: .92; letter-spacing: -.065em; }
+.detail-product-copy h1 { margin: 20px 0 9px; font-size: clamp(3.6rem, 7vw, 6.4rem); line-height: .92; letter-spacing: -.02em; }
 .detail-model { margin: 0; color: #9fc7e8; font-size: .88rem; font-weight: 700; }
 .detail-intro { max-width: 620px; margin: 25px 0 0; color: rgba(255,255,255,.67); font-size: .96rem; }
 .detail-intro strong { color: #fff; }
@@ -1840,7 +1840,7 @@ button {
 .commercial-spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 .commercial-spec-item { min-height: 112px; padding: 24px 26px; border-right: 1px solid #edf1f4; border-top: 1px solid #edf1f4; background: #fff; }
 .commercial-spec-item span { display: block; margin-bottom: 9px; color: #7b8791; font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
-.commercial-spec-item strong { display: block; color: var(--navy); font-size: .98rem; line-height: 1.45; }
+.commercial-spec-item strong { display: block; overflow-wrap: anywhere; color: var(--navy); font-size: .98rem; line-height: 1.45; }
 .commercial-spec-item strong::before { content: ""; display: block; width: 28px; height: 3px; margin-bottom: 12px; border-radius: 99px; background: var(--orange); }
 @media (max-width: 620px) { .commercial-spec-grid { grid-template-columns: 1fr; } .commercial-spec-item { min-height: auto; border-right: 0; } }
 
