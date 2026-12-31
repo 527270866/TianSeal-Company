@@ -1880,3 +1880,25 @@ button {
   .detail-header .detail-nav .nav-cta { margin-left: 0; }
   .detail-product-copy h1 { overflow-wrap: anywhere; }
 }
+
+/* Keep the inquiry heading and controls proportional on narrow screens. */
+.contact-copy h2 {
+  font-size: clamp(1.625rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.quote-form { padding: clamp(16px, 3vw, 30px); }
+.quote-form label { grid-template-columns: minmax(0, 1fr); line-height: 1.4; }
+.quote-form input, .quote-form select, .quote-form textarea {
+  max-width: 100%;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 11px 12px;
+}
+.quote-form .form-note { line-height: 1.55; overflow-wrap: anywhere; }
+.quote-form .form-note:first-of-type { margin: 0 0 16px; }
+.quote-form .form-button { white-space: normal; height: auto; padding: 10px 16px; }
+@media (max-width: 768px), (pointer: coarse) {
+  .quote-form input, .quote-form select, .quote-form textarea { font-size: 16px; }
+}
