@@ -1915,3 +1915,25 @@ button {
     .big-label { font-size: min(15vw, 7rem); }
   }
 }
+
+/* Direct chat below each sales email reference. */
+.contact-section a.whatsapp-chat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 24px;
+  background: #25d366;
+  color: #042919;
+  text-decoration: none;
+  text-align: center;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.contact-section a.whatsapp-chat strong { font-size: .9375rem; }
+.quote-form a.whatsapp-chat { margin-top: 12px; width: 100%; }
+.contact-section a.whatsapp-chat:hover { background: #54e68a; }
+.contact-section a.whatsapp-chat:focus-visible { outline: 3px solid white; outline-offset: 3px; }
