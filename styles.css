@@ -1866,3 +1866,17 @@ button {
 @media (max-width: 620px) {
   .quote-form input, .quote-form select, .quote-form textarea { font-size: 16px; }
 }
+
+/* Product pages keep navigation available without the homepage menu script. */
+@media (max-width: 980px) {
+  .detail-header .nav-wrap { height: auto; min-height: 78px; flex-wrap: wrap; gap: 10px; padding-block: 14px; }
+  .detail-header .detail-nav { position: static; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 14px; width: 100%; padding: 0; border: 0; background: transparent; box-shadow: none; }
+  .detail-header .detail-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; padding: 8px; }
+  .detail-header .product-language { display: flex; margin: 0; align-self: center; }
+  .detail-header .detail-nav .nav-cta { margin: 0 0 0 auto; }
+}
+@media (max-width: 620px) {
+  .detail-header .detail-nav > a:nth-child(2) { display: none; }
+  .detail-header .detail-nav .nav-cta { margin-left: 0; }
+  .detail-product-copy h1 { overflow-wrap: anywhere; }
+}

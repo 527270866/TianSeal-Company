@@ -63,7 +63,7 @@ def generate():
         ET.SubElement(ET.SubElement(sitemap, ns + 'url'), ns + 'loc').text = url(path)
     ET.indent(sitemap, space='  ')
     outputs['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(sitemap, encoding='unicode') + '\n'
-    outputs['robots.txt'] = f'# Project-path copy; robots rules apply only at the host root.\nUser-agent: *\nAllow: /\n\nSitemap: {origin}/sitemap.xml\n'
+    outputs['robots.txt'] = f'# Tianseal public website crawl rules.\nUser-agent: *\nAllow: /\n\nSitemap: {origin}/sitemap.xml\n'
     return outputs
 
 def main():
