@@ -29,3 +29,20 @@ directories, plus robots.txt and sitemap.xml. It never invokes the legacy catalo
 builder or modifies products.js, styles, images, or the Google verification file.
 Sitemap dates are omitted because reliable content modification dates are unavailable.
 See PROJECT.md and BACKLOG.md for deployment prerequisites and account actions.
+
+## Buyer guides and canonical domain
+
+The active domain is `https://securitysealstianseal.com/`; `scripts/build_search.py` reads it from `CNAME`. Seven English product-family guides and `distributors.html` use the existing catalog and preserve sourcing qualifications. English-only guides have no invented translated counterparts.
+
+After a catalog change run:
+
+```sh
+python3 scripts/build_buyer_pages.py
+python3 scripts/build_search.py
+python3 scripts/build_buyer_pages.py --check
+python3 scripts/build_search.py --check
+python3 scripts/check_search.py
+python3 scripts/check_buyer_pages.py
+```
+
+These checks do not verify Google indexing or actual inquiry delivery.
