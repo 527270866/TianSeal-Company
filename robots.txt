@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://527270866.github.io/TianSeal-Company/sitemap.xml
+Sitemap: https://www.tianseal.com/sitemap.xml
