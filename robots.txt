@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.tianseal.com/sitemap.xml
+Sitemap: https://www.securitysealstianseal.com/sitemap.xml

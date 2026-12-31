@@ -7,7 +7,7 @@ import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE_URL = 'https://www.tianseal.com'
+SITE_URL = 'https://www.securitysealstianseal.com'
 LANGS = {'en': '', 'zh-CN': 'zh/', 'es': 'es/'}
 DESCRIPTIONS = {
     'en': 'Explore Tianseal International Inc security seals: bolt seals, cable seals, plastic seals and meter seals. View product details and request a quote.',
