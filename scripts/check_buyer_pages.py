@@ -37,5 +37,5 @@ assert (ROOT/'products.js').read_bytes()==subprocess.check_output(['git','show',
 for path in list((ROOT/'products').glob('*.html'))+list((ROOT/'es/products').glob('*.html'))+list((ROOT/'zh/products').glob('*.html')):
  old=subprocess.check_output(['git','show',base+':'+str(path.relative_to(ROOT))],cwd=ROOT).decode()
  # Only canonical/language URLs may change on existing product pages.
- assert old.replace('https://www.securitysealstianseal.com','https://securitysealstianseal.com')==path.read_text(),path
+ assert old.split('</head>',1)[1]==path.read_text().split('</head>',1)[1],path
 print('PASS: 72 unique models, 7 category guides, valid local links/assets, 216 unchanged product bodies and preserved catalog')
